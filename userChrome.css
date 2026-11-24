@@ -193,9 +193,9 @@
     & .tab-background {
         background: none !important;
         box-shadow: none !important;
-        /*border-bottom: 2px solid AccentColor !important;*/
         border-bottom-right-radius: 0 !important;
         border-bottom-left-radius: 0 !important;
+        outline: none !important;
     }
 }
 .tabbrowser-tab:hover .tab-background {
