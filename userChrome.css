@@ -271,6 +271,13 @@ toolbarspring,
     background: transparent !important;
 }
 
+/* bookmark star: always shown in the open bar, never while closed. No fade: on closing, the star
+   jumps to its hidden spot over the extensions button, where a fade-out would flash. */
+#urlbar:not([focused]) #star-button-box {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
 /* ---------- results: a compact card just below the bar ---------- */
 /* compact rows: https://github.com/MrOtherGuy/firefox-csshacks/tree/master/chrome/compact_urlbar_megabar.css */
 .urlbarView {
