@@ -1,226 +1,138 @@
-/* =================UI ELEMENTS================= */
+/* =================GLOBAL SETTINGS================= */
 :root {
-    --bookmark-block-padding: 4px 6px !important;
-    --arrowpanel-menuitem-padding: 2px 8px !important;
-    --tab-block-margin: 0px !important;
+    /* Firefox variables */
     --tab-border-radius: 0px !important;
-    --arrowpanel-border-radius: 0px !important;
-    --arrowpanel-padding-inline: 2px !important;
-    /* all menu color override except context menu */
-    --arrowpanel-background: rgba(28, 27, 34, 1) !important;
-    --arrowpanel-color: #fafafa !important;
-    --arrowpanel-hover-background-color: #333 !important;
-    --arrowpanel-disabled-hover-background-color: #333 !important;
-    --arrowpaenl-disabled-color: #555 !important;
-    --arrowpanel-border-color: #333 !important;
-    --arrowpanel-icon-opacity: 0.7 !important;
+    --bookmark-block-padding: 4px 6px !important;
     --chrome-content-separator-color: #1C1B22 !important;
+
+    /* tab strip / nav bar height (unitless px): row height = TabsHeight + TabsBorder */
+    --TabsHeight: 30;
+    --TabsBorder: 8;
+    --extensions-slot-width: 34px; /* space for the extensions button at the end of the tab strip */
+
+    /* URL bar */
+    --urlbar-button-size: 32px;                      /* closed: square button */
+    --urlbar-popup-width: min(720px, 85vw);          /* open: command bar width */
+    --urlbar-popup-top: 16vh;                        /* open: distance from window top */
+    --urlbar-popup-radius: 10px;
+    --urlbar-popup-font-size: 11pt;
+    --urlbar-popup-dim: rgba(0, 0, 0, .4);           /* window dimming; transparent to disable */
+    --urlbar-popup-bg: var(--identity-tab-color, var(--toolbar-field-focus-background-color, #2b2a33));
 }
 
-/* hide menu button */
-#PanelUI-button {
-    -moz-box-ordinal-group: 0 !important;
-    order: -2 !important;
-    margin: 2px !important;
+/* =================HIDDEN ELEMENTS================= */
+#PanelUI-button,                 /* ≡ menu */
+#forward-button,
+#fxa-toolbar-menu-button,        /* account; keeps the left button group small */
+#alltabs-button,                 /* v-shaped tab list */
+toolbarspring,
+#nav-bar #vertical-spacer,
+.titlebar-spacer[type="pre-tabs"],
+.titlebar-spacer[type="post-tabs"],
+/* URL bar icons */
+#taskbar-tabs-button,
+#translations-button,
+#reader-mode-button,
+#picture-in-picture-button,
+#pageAction-urlbar-_testpilot-containers {
     display: none !important;
 }
 
-/* hide page forward button*/
-#forward-button {
-    display: none !important;
+/* =================TOOLBAR BUTTONS================= */
+#back-button, #stop-reload-button, #unified-extensions-button {
+    scale: 95%;
 }
-
-/* hide all-tabs (v-like) button */
-#alltabs-button {
-    display: none !important;
+#new-tab-button {
+    scale: 95%;
 }
-
-/* hide pin to taskbar icon */
-#urlbar .urlbar-page-action#taskbar-tabs-button, #urlbar hbox#taskbar-tabs-button.urlbar-page-action {
-    display: none !important;
-}
-/* hide extension name inside URL bar */
-#identity-box.extensionPage #identity-icon-label {
-    visibility: collapse !important;
-}
-/* hide URL bar icons */
-#identity-permission-box, #identity-icon-box, #picture-in-picture-button, #tracking-protection-icon-container, #reader-mode-button, #translations-button, #userContext-icons, #pageAction-urlbar-_testpilot-containers {
-    display: none !important;
-}
-
-/* hide bookmark star icon by default */
-#star-button-box {
-    opacity: 0 !important;
-    pointer-events: none !important;
-    transition: opacity 0.2s;
-}
-/* show star icon when hovering the URL bar or the star itself */
-#urlbar:hover #star-button-box, #star-button-box:hover {
-    opacity: 1 !important;
-    pointer-events: auto !important;
-}
-
-/* remove fullscreen warning border */
-#fullscreen-warning {
-    border: none !important;
-    background: -moz-Dialog !important;
-}
-
-/*reduce size of bokmark toolbar icons to distinguish from bookmarks button and grant more space for tabs*/
+/* smaller bookmark toolbar icons, to tell them apart from the bookmarks menu button */
 .bookmark-item:not(#bookmarks-menu-button) > .toolbarbutton-icon {
     width: 12px !important;
     height: 12px !important;
     filter: grayscale(25%);
     margin-right: 1px;
 }
-#back-button, #stop-reload-button, #unified-extensions-button {
-    scale: 94%;
-}
-#new-tab-button {
-    scale: 80%;
-}
 
 /* =================LAYOUT - ONE LINE================= */
-/* navbar size calc */
-:root {
-    --3tab-border-radius: 6px !important;
-    /* Tab border radius -- Changes the tabs rounding */
-    /* Default: 6px */
-    --NavbarWidth: 20;
-    /* Default values: 36 - 43 */
-    --TabsHeight: 30;
-    /* Minimum: 30 */
-    /* Default: 36 */
-    --TabsBorder: 8;
-    /* Doesnt do anything on small layout */
-    /* Default: 8 */
-    --NavbarHeightSmall: calc(var(--TabsHeight) + var(--TabsBorder)) /* Only on small layout */ /* Default: calc(var(--TabsHeight) + var(--TabsBorder)) */ /* Default as a number: 44 */;
+/* Buttons on the left, tabs on the right, in a two-column grid. The left column is exactly as
+   wide as the buttons currently shown (e.g. downloads appearing after a download), so the tabs
+   always start right after them. */
+#navigator-toolbox {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr);
 }
-@media screen and (min-width:1325px) /* Only the tabs space will grow from here */ {
-    :root #nav-bar {
-        margin-top: calc(var(--TabsHeight) * -1px - var(--TabsBorder) * 1px)!important;
-        height: calc(var(--TabsHeight) * 1px + var(--TabsBorder) * 1px);
-    }
-    #TabsToolbar {
-        margin-left: calc(1325px / 100 * var(--NavbarWidth)) !important;
-    }
-    #nav-bar {
-        margin-right: calc(100vw - calc(1325px / 100 * var(--NavbarWidth))) !important;
-        vertical-align: center !important;
-    }
-    #urlbar-container {
-        min-width: 0px !important;
-        flex: auto !important;
-    }
-    toolbarspring {
-        display: none !important;
-    }
+#navigator-toolbox > * {
+    grid-column: 1 / -1;
 }
-@media screen and (min-width:950px) and (max-width:1324px) /* Both the tabs space and the navbar will grow */ {
-    :root #nav-bar {
-        margin-top: calc(var(--TabsHeight) * -1px - var(--TabsBorder) * 1px) !important;
-        height: calc(var(--TabsHeight) * 1px + var(--TabsBorder) * 1px);
-    }
-    #TabsToolbar {
-        margin-left: calc(var(--NavbarWidth) * 1vw) !important;
-    }
-    #nav-bar {
-        margin-right: calc(100vw - calc(var(--NavbarWidth) * 1vw)) !important;
-        vertical-align: center !important;
-    }
-    #urlbar-container {
-        min-width: 0px !important;
-        flex: auto !important;
-    }
-    toolbarspring {
-        display: none !important;
-    }
-    #TabsToolbar, #nav-bar {
-        transition: margin-top .25s !important;
-    }
+#toolbar-menubar {
+    grid-row: 1;
 }
-@media screen and (max-width:949px) /* The window is not enough wide for a one line layout */ {
-    :root #nav-bar {
-        padding: 0 5px 0 5px!important;
-        height: calc(var(--NavbarHeightSmall) * 1px) !important;
-    }
-    toolbarspring {
-        display: none !important;
-    }
-    #TabsToolbar, #nav-bar {
-        transition: margin-top .25s !important;
-    }
+:root #nav-bar {
+    grid-row: 2;
+    grid-column: 1;
+    align-self: center;
+    height: calc(var(--TabsHeight) * 1px + var(--TabsBorder) * 1px);
+    margin-left: 3px;
+    margin-right: 4px; /* gap between the last button and the first (pinned) tab */
+    border-top: none !important;
+}
+#TabsToolbar {
+    grid-row: 2;
+    grid-column: 2;
+    min-width: 0;
+}
+/* Extensions button: Firefox won't let it leave the nav bar (it's not removable), so it's moved
+   visually instead: a slot is reserved at the end of the tab strip (after bookmarks and pinned
+   extensions, before the window buttons) and the button is anchored into it. */
+#TabsToolbar > .toolbar-items {
+    anchor-name: --tabs-end;
+    padding-inline-end: var(--extensions-slot-width);
+}
+#unified-extensions-button {
+    position: fixed !important;
+    position-anchor: --tabs-end;
+    right: anchor(right);
+    top: anchor(center);
+    translate: 0 -50%;
+    width: var(--extensions-slot-width);
+    justify-content: center;
 }
 #nav-bar, #PersonalToolbar {
     background-color: #0000 !important;
     background-image: none !important;
     box-shadow: none !important;
 }
-#nav-bar {
-    margin-left: 3px;
-    border-top: none !important;
-}
+
+/* =================TABS================= */
 .tab-background, .tab-stack {
     min-height: calc(var(--TabsHeight) * 1px) !important;
 }
-
-/* Changes various in-UI scrollabars to be slim and more subtle https://github.com/MrOtherGuy/firefox-csshacks/tree/master/chrome/minimal_in-UI_scrollbars.css*/
-.panel-subview-body, #permList, scrollbar {
-    color: inherit;
-    scrollbar-color: currentColor transparent;
-    scrollbar-width: thin;
+/* default tab width a little smaller */
+.tabbrowser-tab[fadein]:not([pinned]):not([style*="max-width"]) {
+    max-width: 150px !important;
 }
-
-/* =================TABS================= */
-/* Multiaccount Container Identifier Color - Glowing line at bottom. */
+/* background tabs are faded until hovered */
+.tabbrowser-tab:not(:hover):not([visuallyselected], [multiselected]) {
+    transition: .1s !important;
+    filter: opacity(35%) !important;
+}
+/* no tab background, whether selected, hovered or not */
+.tabbrowser-tab:is(:hover, [visuallyselected], [multiselected]) .tab-background,
+#TabsToolbar #firefox-view-button[open] > .toolbarbutton-icon {
+    background: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+/* Multi-account container colour: a glow under the tab instead of a line */
 .tabbrowser-tab > .tab-stack > .tab-background > .tab-context-line {
-    background-color: var(--identity-icon-color) !important;
     height: 0px !important;
     border-radius: 1px !important;
     margin: -7px var(--tab-border-radius) 0px !important;
     box-shadow: 0px 25px 40px 3px var(--identity-icon-color) !important;
 }
-.tabbrowser-tab:not(:pinned):not([visuallyselected], [multiselected]) {
-    min-width: 100px !important;
-}
-.tabbrowser-tab:not(:hover):not([visuallyselected], [multiselected]) {
-    transition: .1s !important;
-    filter: opacity(35%) !important;
-}
-#TabsToolbar #firefox-view-button[open] > .toolbarbutton-icon, .tabbrowser-tab:is([visuallyselected], [multiselected]) {
-    background: none !important;
-    filter: none !important;
-    & .tab-background {
-        background: none !important;
-        box-shadow: none !important;
-        border-bottom-right-radius: 0 !important;
-        border-bottom-left-radius: 0 !important;
-        outline: none !important;
-    }
-}
-.tabbrowser-tab:hover .tab-background {
-    background: none !important;
-}
-
-/* remove gap before (left) pinned tabs */
-.titlebar-spacer[type="pre-tabs"], .titlebar-spacer[type="post-tabs"] {
-    display: none !important;
-}
-
-/* remove gap after (right) pinned tabs */
-#tabbrowser-tabs[haspinnedtabs]:not([positionpinnedtabs]) > #tabbrowser-arrowscrollbox > .tabbrowser-tab:nth-child(1 of :not([pinned], [hidden])) {
-    margin-inline-start: 5px !important;
-}
-
-/* tab default size a little smaller than default */
-.tabbrowser-tab[fadein]:not([pinned]):not([style*="max-width"]) {
-    max-width: 150px !important;
-}
-
-/* Audio Media Play Mute Button */
-/* not used but nice-to-know: https://github.com/MrOtherGuy/firefox-csshacks/tree/master/chrome/overlay_tab_audio_icons.css/ */
-/* current usage: https://www.reddit.com/r/FirefoxCSS/comments/1j3idx8/how_to_revert_to_the_previous_audio_icon_again/ */
-/* hide favicon when audio is playing (like FF 135) */
+/* while audio plays, show the speaker in place of the favicon (like FF 135)
+   https://www.reddit.com/r/FirefoxCSS/comments/1j3idx8/how_to_revert_to_the_previous_audio_icon_again/
+   alternative: https://github.com/MrOtherGuy/firefox-csshacks/tree/master/chrome/overlay_tab_audio_icons.css */
 #tabbrowser-tabs:is([orient="vertical"][expanded], [orient="horizontal"]) .tabbrowser-tab:not([pinned]):not([crashed]):is([soundplaying], [muted], [activemedia-blocked]) {
     .tab-content .tab-icon-image {
         display: none;
@@ -232,45 +144,141 @@
         transform: translateY(-2px);
     }
 }
+
 /* =================URL BAR================= */
-/* urlbar remove default search text from input field */
-#urlbar[pageproxystate="invalid"]:not([usertyping],[searchmode]) #urlbar-input::placeholder {
-    color: transparent;
-}
-#urlbar[pageproxystate="invalid"]:not([usertyping],[searchmode]) .urlbar-input-box::before {
-    content: "";
-    position: absolute;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    opacity: 0.69;
-    pointer-events: none;
-}
+/* Closed: a search-glass button in the left button group; no URL is shown.
+   Click it (or Ctrl+L / Ctrl+T / Alt+D / F6) and it opens as a floating command bar centred
+   over the page, with the window dimmed. Esc or clicking elsewhere closes it. */
 
-/* urlbar font and styling */
-#urlbar {
-    -moz-appearance: none !important;
-    font-family: Helvetica !important;
-    font-size: 8pt !important;
-}
-
-/* urlbar container sizing so it does not wrap around and blocks the close button */
-#urlbar, #urlbar-container {
-    min-width: 150px !important;
-    max-width: 150px !important;
+/* ---------- both states ---------- */
+#urlbar-container {
+    flex: 0 0 var(--urlbar-button-size) !important;
+    min-width: var(--urlbar-button-size) !important;
+    max-width: var(--urlbar-button-size) !important;
+    margin-inline: 2px !important;
     padding-block: 0 !important;
 }
-
-/* Make urlbar appear more compact https://github.com/MrOtherGuy/firefox-csshacks/tree/master/chrome/compact_urlbar_megabar.css */
-#urlbar[breakout][breakout-extend] {
-    box-shadow: none !important;
-    margin-left: 0 !important;
-    width: var(--urlbar-width) !important;
-    margin-top: calc((var(--urlbar-container-height) - var(--urlbar-height)) / 2) !important;
+#urlbar {
+    font-family: Helvetica, Arial, sans-serif !important;
+    padding-block: 0 !important;
 }
-.urlbarView {
+/* no "Search or enter address" placeholder */
+#urlbar[pageproxystate="invalid"]:not([usertyping], [searchmode]) #urlbar-input::placeholder {
+    color: transparent;
+}
+
+/* ---------- closed: a plain toolbar button ---------- */
+#urlbar:not([focused]) {
+    width: var(--urlbar-button-size) !important;
+    min-width: 0 !important;
+    height: var(--urlbar-button-size) !important;
+    min-height: 0 !important;
+    border-radius: var(--toolbarbutton-border-radius, 4px) !important;
+    overflow: clip !important;
+    contain: none !important; /* Firefox's contain: layout would trap the bookmark anchor below */
+}
+#urlbar:not([focused]) > .urlbar-background {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+#urlbar:not([focused]):hover > .urlbar-background {
+    background: var(--toolbarbutton-hover-background) !important;
+}
+#urlbar:not([focused]) > .urlbarView {
+    display: none !important;
+}
+#urlbar:not([focused]) > .urlbar-input-container {
+    padding: 0 !important;
+    height: 100% !important;
+    background: url("chrome://global/skin/icons/search-glass.svg") center / 16px no-repeat !important;
+    -moz-context-properties: fill;
+    fill: currentColor;
+}
+/* hide everything except the (invisible) input, which stays clickable so a click opens the bar */
+#urlbar:not([focused]) > .urlbar-input-container > :not(.urlbar-input-box) {
+    display: none !important;
+}
+#urlbar:not([focused]) .urlbar-input-box {
+    opacity: 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
     margin-inline: 0 !important;
+    cursor: default !important;
+}
+/* Bookmark panel (Ctrl+D): Firefox attaches it to the star, and only saves a new bookmark when the
+   panel closes. With the star hidden the panel can't open and the bookmark is lost, so while the
+   bar is closed an invisible, click-through star sits over the extensions button and the panel
+   drops down there. (The star itself is invisible via the #star-button-box rule further down.) */
+#urlbar:not([focused]) > .urlbar-input-container > #page-action-buttons {
+    display: flex !important;
+}
+#urlbar:not([focused]) #page-action-buttons > :not(#star-button-box) {
+    display: none !important;
+}
+#urlbar:not([focused]) #star-button-box {
+    position: fixed !important;
+    position-anchor: --tabs-end;
+    right: anchor(right);
+    top: anchor(top);
+    bottom: anchor(bottom);
+    width: var(--extensions-slot-width) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* ---------- open: floating command bar ---------- */
+/* the toolbox is its own stacking context below the page; lift it while the bar is open */
+:root:has(#urlbar[focused]) #navigator-toolbox {
+    z-index: 10 !important;
+}
+#urlbar[focused] {
+    position: fixed !important;
+    top: var(--urlbar-popup-top) !important;
+    /* centre with inset + auto margins, not translate: the results list is anchor-positioned
+       to the URL bar, and anchor positioning ignores transforms */
+    left: 0 !important;
+    right: 0 !important;
+    width: var(--urlbar-popup-width) !important;
+    max-width: none !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    z-index: 100 !important;
+    font-size: var(--urlbar-popup-font-size) !important;
+    animation: urlbar-pop 120ms ease-out;
+}
+@keyframes urlbar-pop {
+    from { opacity: 0; scale: .97; }
+    to   { opacity: 1; scale: 1; }
+}
+#urlbar[focused] > .urlbar-background {
+    /* Firefox grows this by 8px and clips it when results open; keep it hugging the bar, unclipped */
+    inset: 0 !important;
+    clip-path: none !important;
+    background-color: var(--urlbar-popup-bg) !important;
+    border: 1px solid color-mix(in srgb, currentColor 15%, transparent) !important;
+    border-radius: var(--urlbar-popup-radius) !important;
+    /* drop shadow + a window-sized spread shadow that dims everything behind the bar */
+    box-shadow: 0 16px 48px rgba(0, 0, 0, .45), 0 2px 8px rgba(0, 0, 0, .25),
+                0 0 0 200vmax var(--urlbar-popup-dim) !important;
+    outline: none !important;
+    animation: none !important;
+}
+#urlbar[focused] > .urlbar-input-container {
+    min-height: 44px !important;
+    padding-inline: 10px !important;
+    background: transparent !important;
+}
+
+/* ---------- results: a compact card just below the bar ---------- */
+/* compact rows: https://github.com/MrOtherGuy/firefox-csshacks/tree/master/chrome/compact_urlbar_megabar.css */
+.urlbarView {
     width: auto !important;
+    margin-inline: 0 !important;
+    margin-top: 8px !important;
+    border-radius: var(--urlbar-popup-radius) !important;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, .45) !important;
 }
 .urlbarView-row {
     padding: 0 2px !important;
@@ -278,28 +286,14 @@
 .urlbarView-row-inner {
     padding-inline-start: 4px !important;
 }
-:where(#urlbar) > .urlbar-background, #urlbar-background {
-    border: none !important;
-    background-color: var(--identity-tab-color) !important;
-    box-shadow: none !important;
-    animation: none !important;
-    outline: none !important;
-}
-.urlbar-input-container {
-    background-color: var(--identity-tab-color) !important;
-    padding: 0px 1px !important;
-    height: initial !important;
-}
-#identity-icon {
-    margin-block: var(--urlbar-icon-padding);
-}
 .urlbarView > .search-one-offs:not([hidden]) {
     padding-block: 0px !important;
 }
-/* This may seem pretty weird, but it gets around an issue where the height of urlbar may suddenly change when one starts typing into it */
-/* If you are otherwise modifying the urlbar height then you might need to modify the height of this too */
-#urlbar > .urlbar-input-container::before {
-    content: "";
-    display: flex;
-    height: 30px;
+
+/* =================EXTRAS================= */
+/* slim in-UI scrollbars https://github.com/MrOtherGuy/firefox-csshacks/tree/master/chrome/minimal_in-UI_scrollbars.css */
+.panel-subview-body, #permList, scrollbar {
+    color: inherit;
+    scrollbar-color: currentColor transparent;
+    scrollbar-width: thin;
 }
